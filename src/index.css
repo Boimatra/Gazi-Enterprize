@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-body: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif;
+    --color-navy: #102C4E;
+    --color-navy-deep: #0B1F38;
+    --color-orange: #F28C28;
+    --color-orange-hover: #DC7A19;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-padding-top: 76px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes lightningDash {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes hubRipple {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes cityArrivalPulse {
+  0%, 55% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  72% {
+    transform: scale(1.75);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes highwayStream {
+  0% {
+    transform: translateX(-30%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.animate-lightning-dash {
+  stroke-dasharray: 140 860;
+  animation: lightningDash 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-hub-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hubRipple 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-city-arrival {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cityArrivalPulse 4.2s ease-out infinite;
+}
+
+.animate-highway-stream {
+  animation: highwayStream 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-lightning-dash,
+  .animate-hub-ripple,
+  .animate-city-arrival,
+  .animate-highway-stream {
+    animation: none !important;
+  }
+  .map-moving-vehicle {
+    display: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

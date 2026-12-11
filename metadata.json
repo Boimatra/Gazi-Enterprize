@@ -1,0 +1,6 @@
+{
+  "name": "গাজী এন্টারপ্রাইজ — পিকআপ ও ট্রাক ভাড়া সেবা",
+  "description": "গাজী এন্টারপ্রাইজ (Gazi Enterprise) — সারা বাংলাদেশে বাসা বদল, ব্যবসায়িক পণ্য এবং সব ধরনের বৈধ মালামাল পরিবহনের জন্য নির্ভরযোগ্য পিকআপ, মিনি ট্রাক ও বড় ট্রাক ভাড়া সেবা।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
